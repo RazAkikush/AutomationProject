@@ -17,7 +17,6 @@ public class FormValidation {
 
     @BeforeClass
     public static void setUp() {
-        // Automatically sets up the correct chromedriver
         WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
         driver.manage().window().maximize();
@@ -37,8 +36,7 @@ public class FormValidation {
         Elements.submitButton.click();
 
 
-        Thread.sleep(1000); // wait for table to update
-
+        Thread.sleep(1000)
         String outputText = Elements.outputBox.getText();
         assertTrue(outputText.contains("Name:Raz test"));
         assertTrue(outputText.contains("Email:Razt@test.com"));
